@@ -1,0 +1,75 @@
+:root {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #20242a;
+  background: #f4f5f6;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+header {
+  border-top: 4px solid #a31827;
+  border-bottom: 1px solid #cdd0d3;
+  background: white;
+}
+
+.toppfelt, main {
+  width: min(46rem, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.toppfelt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.toppfelt img { width: min(12rem, 46%); height: auto; }
+a { color: #811324; font-weight: 600; text-underline-offset: 0.2em; }
+main { padding: clamp(2rem, 6vw, 4rem) 0; }
+h1 { margin: 0 0 1.25rem; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }
+
+.panel {
+  padding: clamp(0.75rem, 4vw, 2rem);
+  background: white;
+  border: 1px solid #cdd0d3;
+  border-radius: 0.5rem;
+}
+
+label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+select, button { font: inherit; min-height: 3rem; border-radius: 0.3rem; }
+select { width: 100%; padding: 0.5rem; border: 1px solid #666d74; color: inherit; background: white; }
+.knapper { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+button {
+  flex: 1 1 13rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  background: #952133;
+  border: 2px solid #952133;
+}
+
+#avgang { background: white; color: #822033; }
+button:hover, #avgang:hover {
+  color: #611727;
+  background: #ffe2e7;
+  box-shadow: 0 0 0 2px #952133;
+}
+
+:focus-visible { outline: 3px solid #155da1; outline-offset: 3px; }
+#melding { margin: 1.25rem 0 0; font-weight: 600; }
+#melding:empty { margin: 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.65rem 0.4rem; border-bottom: 1px solid #d3d5d8; }
+th { color: #464b51; }
+#tom-oversikt { margin: 1rem 0 0; }
+
+@media (max-width: 28rem) {
+  #oversikt .panel { padding: 0.65rem; }
+  th, td { font-size: 0.875rem; padding: 0.6rem 0.125rem; }
+}

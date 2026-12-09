@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sideskisser for registrering av arbeidstid</title>
+  <style>
+    body {
+      max-width: 46rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #222;
+      background: white;
+      font: 1rem/1.5 Arial, sans-serif;
+    }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; margin: 1rem 0 0.5rem; }
+    section {
+      border: 1px solid #777;
+      margin: 1rem 0;
+      padding: 1rem;
+      break-inside: avoid;
+    }
+    header, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    header { justify-content: space-between; }
+    .actions { margin-top: 0.75rem; }
+    .logo, .control {
+      display: inline-block;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid #777;
+    }
+    .logo { border-style: dashed; }
+    .link { text-decoration: underline; }
+    p { margin: 0.75rem 0 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left;
+      padding: 0.4rem 0.25rem;
+      border-bottom: 1px solid #aaa;
+    }
+    @media (max-width: 28rem) {
+      body { padding: 0 0.5rem; }
+      section { padding: 0.6rem; }
+      td, th { font-size: 0.875rem; }
+    }
+    @page { size: A4; margin: 16mm; }
+    @media print {
+      body { max-width: none; margin: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sideskisser for registrering av arbeidstid</h1>
+    <section aria-labelledby="registrering">
+      <header>
+        <span class="logo">Logo · IMM_logo_ny.png</span>
+        <span class="link">Se oversikt →</span>
+      </header>
+      <h2 id="registrering">Registrer arbeidstid</h2>
+      <span class="control">Ansatt: Anna (test) ▾</span>
+      <div class="actions">
+        <span class="control">Registrer ankomst</span>
+        <span class="control">Registrer avgang</span>
+      </div>
+      <p>Ankomst registrert kl. 08:00.</p>
+    </section>
+
+    <section aria-labelledby="oversikt">
+      <header>
+        <span class="logo">Logo · IMM_logo_ny.png</span>
+        <span class="link">← Til registrering</span>
+      </header>
+      <h2 id="oversikt">Oversikt over arbeidstid</h2>
+      <table aria-labelledby="oversikt">
+        <thead>
+          <tr>
+            <th scope="col">Ansatt</th>
+            <th scope="col">Dato</th>
+            <th scope="col">Ankomst</th>
+            <th scope="col">Avgang</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Anna</td><td>09.12.2026</td><td>08:00</td><td>–</td></tr>
+          <tr><td>Ola</td><td>09.12.2026</td><td>07:55</td><td>15:40</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

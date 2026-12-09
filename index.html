@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrer arbeidstid | Innherred Moped og MC</title>
+  <link rel="stylesheet" href="stil.css">
+  <script src="arbeidstid.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="toppfelt">
+      <img src="bilder/IMM_logo_ny.png" width="2145" height="733" alt="Innherred Moped og MC AS">
+      <nav aria-label="Hovedmeny">
+        <a id="sidelenke" href="#oversikt">Se oversikt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="registrering" aria-labelledby="registreringstittel">
+      <h1 id="registreringstittel" tabindex="-1">Registrer arbeidstid</h1>
+      <div class="panel">
+        <label for="ansatt">Ansatt</label>
+        <select id="ansatt">
+          <option value="">Velg ansatt</option>
+          <option>Anna</option>
+          <option>Ola</option>
+          <option>Nora</option>
+        </select>
+        <div class="knapper">
+          <button type="button" id="ankomst">Registrer ankomst</button>
+          <button type="button" id="avgang">Registrer avgang</button>
+        </div>
+        <p id="melding" role="status"></p>
+      </div>
+    </section>
+
+    <section id="oversikt" aria-labelledby="oversiktstittel" hidden>
+      <h1 id="oversiktstittel" tabindex="-1">Oversikt over arbeidstid</h1>
+      <div class="panel">
+        <table aria-labelledby="oversiktstittel">
+          <thead>
+            <tr>
+              <th scope="col">Ansatt</th>
+              <th scope="col">Dato</th>
+              <th scope="col">Ankomst</th>
+              <th scope="col">Avgang</th>
+            </tr>
+          </thead>
+          <tbody id="vakter"></tbody>
+        </table>
+        <p id="tom-oversikt">Ingen registreringer ennå.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
