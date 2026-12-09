@@ -4,42 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registrer arbeidstid | Innherred Moped og MC</title>
-  <link rel="stylesheet" href="stil.css">
-  <script src="arbeidstid.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header>
-    <div class="toppfelt">
-      <img src="bilder/IMM_logo_ny.png" width="2145" height="733" alt="Innherred Moped og MC AS">
+    <div class="header-bar">
+      <img src="images/IMM_logo_ny.png" width="2145" height="733" alt="Innherred Moped og MC AS">
       <nav aria-label="Hovedmeny">
-        <a id="sidelenke" href="#oversikt">Se oversikt</a>
+        <a id="page-link" href="#log">Se oversikt</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section id="registrering" aria-labelledby="registreringstittel">
-      <h1 id="registreringstittel" tabindex="-1">Registrer arbeidstid</h1>
+    <section id="home" aria-labelledby="home-title">
+      <h1 id="home-title" tabindex="-1">Registrer arbeidstid</h1>
       <div class="panel">
-        <label for="ansatt">Ansatt</label>
-        <select id="ansatt">
+        <label for="employee">Ansatt</label>
+        <select id="employee">
           <option value="">Velg ansatt</option>
           <option>Anna</option>
           <option>Ola</option>
           <option>Nora</option>
         </select>
-        <div class="knapper">
-          <button type="button" id="ankomst" onclick="registrer('Ankomst')">Registrer ankomst</button>
-          <button type="button" id="avgang" onclick="registrer('Avgang')">Registrer avgang</button>
+        <div class="buttons">
+          <button type="button" id="clock-in" onclick="clock('in')">Registrer ankomst</button>
+          <button type="button" id="clock-out" onclick="clock('out')">Registrer avgang</button>
         </div>
-        <p id="melding" role="status"></p>
+        <p id="message" role="status"></p>
       </div>
     </section>
 
-    <section id="oversikt" aria-labelledby="oversiktstittel" hidden>
-      <h1 id="oversiktstittel" tabindex="-1">Oversikt over arbeidstid</h1>
+    <section id="log" aria-labelledby="log-title" hidden>
+      <h1 id="log-title" tabindex="-1">Oversikt over arbeidstid</h1>
       <div class="panel">
-        <table aria-labelledby="oversiktstittel">
+        <table aria-labelledby="log-title">
           <thead>
             <tr>
               <th scope="col">Ansatt</th>
@@ -48,9 +48,9 @@
               <th scope="col">Avgang</th>
             </tr>
           </thead>
-          <tbody id="vakter"></tbody>
+          <tbody id="shifts"></tbody>
         </table>
-        <p id="tom-oversikt">Ingen registreringer ennå.</p>
+        <p id="empty-log">Ingen registreringer ennå.</p>
       </div>
     </section>
   </main>
