@@ -15,7 +15,8 @@ header {
 }
 
 .toppfelt, main {
-  width: min(46rem, calc(100% - 2rem));
+  width: calc(100% - 2rem);
+  max-width: 46rem;
   margin: 0 auto;
 }
 
@@ -27,7 +28,11 @@ header {
   padding: 1rem 0;
 }
 
-.toppfelt img { width: min(12rem, 46%); height: auto; }
+.toppfelt img {
+  width: 12rem;
+  max-width: 46%;
+  height: auto;
+}
 a { color: #811324; font-weight: 600; text-underline-offset: 0.2em; }
 main { padding: clamp(2rem, 6vw, 4rem) 0; }
 h1 { margin: 0 0 1.25rem; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }

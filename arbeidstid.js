@@ -1,7 +1,7 @@
 const lagringsnokkel = "imm-arbeidstid-v1";
 const ansattfelt = document.querySelector("#ansatt");
 const melding = document.querySelector("#melding");
-const sidelenke = document.querySelector("#sidelenke");
+
 const datoformat = new Intl.DateTimeFormat("nb-NO", {
   day: "2-digit", month: "2-digit", year: "numeric"
 });
@@ -10,46 +10,64 @@ const tidsformat = new Intl.DateTimeFormat("nb-NO", {
 });
 
 function hentVakter() {
-  return JSON.parse(localStorage.getItem(lagringsnokkel) || "[]");
+  const lagret = localStorage.getItem(lagringsnokkel);
+  if (lagret === null) {
+    return [];
+  }
+  return JSON.parse(lagret);
 }
 
-function lagreTid(ansatt, type) {
-  const vakter = hentVakter();
-  const aapenVakt = vakter.find(vakt => vakt.ansatt === ansatt && !vakt.avgang);
-  const naa = Date.now();
+function finnApenVakt(vakter, navn) {
+  for (let i = 0; i < vakter.length; i++) {
+    const vakt = vakter[i];
+    if (vakt.ansatt === navn && vakt.avgang === null) {
+      return vakt;
+    }
+  }
+  return null;
+}
 
-  if (type === "ankomst") {
-    if (aapenVakt) {
-      melding.textContent = ansatt + " har allerede registrert ankomst.";
+function lagreTid(navn, handling) {
+  const vakter = hentVakter();
+  const apenVakt = finnApenVakt(vakter, navn);
+  const tidspunkt = Date.now();
+
+  if (handling === "Ankomst") {
+    if (apenVakt !== null) {
+      melding.textContent = navn + " har allerede registrert ankomst.";
       return;
     }
-    vakter.unshift({ ansatt, ankomst: naa, avgang: null });
+    const nyVakt = { ansatt: navn, ankomst: tidspunkt, avgang: null };
+    vakter.unshift(nyVakt);
   } else {
-    if (!aapenVakt) {
-      melding.textContent = ansatt + " må registrere ankomst først.";
+    if (apenVakt === null) {
+      melding.textContent = navn + " må registrere ankomst først.";
       return;
     }
-    aapenVakt.avgang = naa;
+    apenVakt.avgang = tidspunkt;
   }
 
   localStorage.setItem(lagringsnokkel, JSON.stringify(vakter));
-  const handling = type === "ankomst" ? "Ankomst" : "Avgang";
-  melding.textContent = handling + " registrert for " + ansatt + " kl. " + tidsformat.format(naa) + ".";
+  melding.textContent = handling + " registrert for " + navn + " kl. " + tidsformat.format(tidspunkt) + ".";
   ansattfelt.value = "";
 }
 
-async function registrer(type) {
-  const ansatt = ansattfelt.value;
-  if (!ansatt) {
+async function registrer(handling) {
+  const navn = ansattfelt.value;
+  if (navn === "") {
     melding.textContent = "Velg en ansatt først.";
     ansattfelt.focus();
     return;
   }
+
   try {
+    // To åpne faner må lagre én om gangen.
     if (navigator.locks) {
-      await navigator.locks.request(lagringsnokkel, () => lagreTid(ansatt, type));
+      await navigator.locks.request(lagringsnokkel, function () {
+        lagreTid(navn, handling);
+      });
     } else {
-      lagreTid(ansatt, type);
+      lagreTid(navn, handling);
     }
   } catch {
     melding.textContent = "Kunne ikke lagre registreringen i nettleseren.";
@@ -59,22 +77,29 @@ async function registrer(type) {
 function visOversikt() {
   const tabell = document.querySelector("#vakter");
   const tomOversikt = document.querySelector("#tom-oversikt");
-  tabell.replaceChildren();
+  tabell.textContent = "";
+
   try {
     const vakter = hentVakter();
-    for (const vakt of vakter) {
+    for (let i = 0; i < vakter.length; i++) {
+      const vakt = vakter[i];
       const dato = datoformat.format(vakt.ankomst);
       let avgang = "–";
-      if (vakt.avgang) {
+      if (vakt.avgang !== null) {
         avgang = tidsformat.format(vakt.avgang);
         const sluttdato = datoformat.format(vakt.avgang);
-        if (sluttdato !== dato) avgang = sluttdato + " " + avgang;
+        if (sluttdato !== dato) {
+          avgang = sluttdato + " " + avgang;
+        }
       }
+
       const rad = tabell.insertRow();
-      for (const verdi of [vakt.ansatt, dato, tidsformat.format(vakt.ankomst), avgang]) {
-        rad.insertCell().textContent = verdi;
-      }
+      rad.insertCell().textContent = vakt.ansatt;
+      rad.insertCell().textContent = dato;
+      rad.insertCell().textContent = tidsformat.format(vakt.ankomst);
+      rad.insertCell().textContent = avgang;
     }
+
     tomOversikt.textContent = "Ingen registreringer ennå.";
     tomOversikt.hidden = vakter.length > 0;
   } catch {
@@ -83,25 +108,43 @@ function visOversikt() {
   }
 }
 
-function visSide() {
-  const viserOversikt = location.hash === "#oversikt";
-  document.querySelector("#registrering").hidden = viserOversikt;
-  document.querySelector("#oversikt").hidden = !viserOversikt;
-  sidelenke.href = viserOversikt ? "#registrering" : "#oversikt";
-  sidelenke.textContent = viserOversikt ? "Til registrering" : "Se oversikt";
-  const tittel = document.querySelector("section:not([hidden]) h1");
+function visSide(flyttFokus) {
+  const registrering = document.querySelector("#registrering");
+  const oversikt = document.querySelector("#oversikt");
+  const lenke = document.querySelector("#sidelenke");
+  let side = registrering;
+
+  if (location.hash === "#oversikt") {
+    side = oversikt;
+    lenke.textContent = "Til registrering";
+    lenke.href = "#registrering";
+    visOversikt();
+  } else {
+    lenke.textContent = "Se oversikt";
+    lenke.href = "#oversikt";
+  }
+
+  registrering.hidden = side !== registrering;
+  oversikt.hidden = side !== oversikt;
+  const tittel = side.querySelector("h1");
   document.title = tittel.textContent + " | Innherred Moped og MC";
-  if (viserOversikt) visOversikt();
+  if (flyttFokus) {
+    tittel.focus();
+  }
 }
 
-document.querySelector("#ankomst").addEventListener("click", () => registrer("ankomst"));
-document.querySelector("#avgang").addEventListener("click", () => registrer("avgang"));
-ansattfelt.addEventListener("change", () => { melding.textContent = ""; });
-window.addEventListener("hashchange", () => {
-  visSide();
-  document.querySelector("section:not([hidden]) h1").focus();
-});
-window.addEventListener("storage", () => {
-  if (location.hash === "#oversikt") visOversikt();
-});
-visSide();
+ansattfelt.onchange = function () {
+  melding.textContent = "";
+};
+
+window.onhashchange = function () {
+  visSide(true);
+};
+
+window.onstorage = function () {
+  if (location.hash === "#oversikt") {
+    visOversikt();
+  }
+};
+
+visSide(false);
